@@ -53,10 +53,11 @@ export function Header() {
             onClick={() => setIsOpen(false)}
           >
             <img
-              src="/logo-white.png"
+              src="/logo-white-cropped.png"
               alt="Lift Flintshire CIC"
-              className="h-8 w-auto max-w-[160px]"
-              style={{ mixBlendMode: 'screen' }}
+              width={512}
+              height={92}
+              className="w-32 h-auto"
               onError={e => {
                 ;(e.currentTarget as HTMLImageElement).style.display = 'none'
                 ;(e.currentTarget.nextElementSibling as HTMLElement).style.display = 'block'

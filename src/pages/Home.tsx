@@ -2,36 +2,17 @@ import { Seo } from '../components/Seo'
 import { Link } from 'react-router-dom'
 import { SectionWrapper } from '../components/layout/SectionWrapper'
 import { WaveDivider } from '../components/layout/WaveDivider'
-import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
+import { HomeHero } from '../components/home/HomeHero'
 import { NewsletterSignup } from '../components/forms/NewsletterSignup'
-import { StatCard } from '../components/ui/StatCard'
 import { Testimonial } from '../components/ui/Testimonial'
 import { useGoogleSheets } from '../hooks/useGoogleSheets'
 import { buildHeroStats } from '../lib/heroStats'
-import { responsiveImage } from '../lib/images'
-
-const heroImage = responsiveImage('/images/women-run-club-1.jpeg')
-
-function HeroStats({ stats }: { stats: { value: string; label: string; period?: string }[] }) {
-  const period = stats.find(s => s.period)?.period
-  return (
-    <div className="border-t border-white/10 mt-10 pt-8">
-      <div className={stats.length > 3 ? 'grid grid-cols-2 md:grid-cols-4 gap-6' : 'grid grid-cols-3 gap-6'}>
-        {stats.map(s => (
-          <StatCard key={s.label} value={s.value} label={s.label} />
-        ))}
-      </div>
-      {period && <p className="font-body text-xs text-white/60 text-center mt-4">{period}</p>}
-    </div>
-  )
-}
 
 export default function Home() {
   const { data: sheetsData, loading: statsLoading, fallbackHeroStats, isSample } = useGoogleSheets()
   // Never show figures built from the bundled sample rows on the public home page.
   const liveStats = sheetsData && !isSample ? buildHeroStats(sheetsData) : []
-  const heroStats = liveStats.length > 0 ? liveStats : fallbackHeroStats
 
   return (
     <>
@@ -42,46 +23,9 @@ export default function Home() {
         ogDescription="Building stronger communities, one session at a time. Stay Strong, Flintshire Run Club, and Flintshire Weightlifting Club."
       />
 
-      {/* Hero — atmospheric photo background */}
-      <section className="relative bg-ink overflow-hidden">
-        <img
-          {...heroImage}
-          sizes="100vw"
-          width={1600}
-          height={2133}
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-20"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/30" aria-hidden="true" />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-          <p className="font-body font-semibold text-[11px] uppercase tracking-[0.08em] text-teal-light mb-4">
-            Strength · Fitness · Wellbeing · Flintshire
-          </p>
-          <h1 className="font-display font-black text-hero text-white uppercase leading-none mb-6">
-            Lifting<br />
-            <span className="text-teal-light">Communities</span><br />
-            Together
-          </h1>
-          <p className="font-body text-lg text-white/70 leading-relaxed max-w-xl mb-8">
-            Lift Flintshire CIC delivers inclusive strength, fitness, and wellbeing programmes across Flintshire, open to everyone regardless of age or ability. We believe movement changes lives.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Button variant="primary" href="/run-club" size="lg">Join Run Club</Button>
-            <Button variant="outline" href="/weightlifting-club" size="lg" className="border-white/40 text-white hover:bg-white/10">Weightlifting Club</Button>
-          </div>
-          {heroStats.length > 0 ? (
-            <HeroStats stats={heroStats} />
-          ) : (
-            // Hold the stats block's height while the live feed loads to avoid layout shift.
-            statsLoading && <div className="mt-10 min-h-[9rem]" aria-hidden="true" />
-          )}
-        </div>
-      </section>
+      <HomeHero liveStats={liveStats} fallbackStats={fallbackHeroStats} loading={statsLoading} />
 
-      <WaveDivider fromColor="#111111" toColor="#376A6B" />
+      <WaveDivider fromColor="#FAFAF8" toColor="#376A6B" />
 
       {/* Mission strip */}
       <SectionWrapper variant="teal" innerClassName="text-center">
