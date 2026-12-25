@@ -466,5 +466,4 @@ Also check where Brevo holds data (UK, EEA or elsewhere) and that Brevo's terms 
 
 **Pending (Ed to confirm)**
 - Everyone in the four hero photos agreed to homepage use.
-- Couch to 5K and Women's Track dates in `src/data/nextSessionDates.ts` (and the copy in `api/submit-form.ts`) have passed.
-- "Every programme starts free" in the Home "Our aim" section does not match adult weightlifting prices.
+- New Couch to 5K and Women's Track dates for `src/data/nextSessionDates.ts` and the copy in `api/submit-form.ts`. The old ones have passed; the Run Club page now says "to be announced" by itself once a date has gone.

@@ -43,7 +43,7 @@ export default function Home() {
           <p className="font-body font-semibold text-[11px] uppercase tracking-[0.08em] text-teal mb-4">Our aim</p>
           <h2 className="font-display font-extrabold text-h2 text-ink mb-6">A stronger, healthier Flintshire, open to everyone</h2>
           <p className="font-body text-lg text-ink-light leading-relaxed mb-6">
-            We make fitness genuinely accessible, whatever your age, ability, income or experience. Every programme starts free, and every coach is trained to welcome complete beginners.
+            We make fitness genuinely accessible, whatever your age, ability, income or experience. Most of our programmes are free or free to try, and every coach is trained to welcome complete beginners.
           </p>
           <Link to="/about" className="font-body font-semibold text-teal hover:underline">Read our objectives →</Link>
         </div>

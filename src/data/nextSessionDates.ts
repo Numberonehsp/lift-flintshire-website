@@ -18,3 +18,8 @@ export function sessionHasPassed(date: Date): boolean {
   const now = new Date()
   return now > new Date(date.getFullYear(), date.getMonth(), date.getDate(), 23, 59, 59)
 }
+
+/** The formatted date, or the given wording once it has passed, so old dates are never advertised. */
+export function upcomingDateLabel(date: Date, prefix: string, whenPassed: string): string {
+  return sessionHasPassed(date) ? whenPassed : `${prefix}${formatSessionDate(date)}`
+}
