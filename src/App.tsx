@@ -22,8 +22,15 @@ import Safeguarding from './pages/Safeguarding'
 import Newsletter from './pages/Newsletter'
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    // Links such as /run-club#couch-to-5k: the browser cannot find the section
+    // itself because the page is rendered after navigation. Jump rather than
+    // smooth-scroll, so late-loading content cannot throw the scroll off course.
+    const target = hash ? document.getElementById(hash.slice(1)) : null
+    if (target) target.scrollIntoView({ behavior: 'instant' })
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
   return null
 }
 

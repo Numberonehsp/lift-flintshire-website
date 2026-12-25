@@ -455,3 +455,15 @@ Also check where Brevo holds data (UK, EEA or elsewhere) and that Brevo's terms 
 
 **Impact chart labels**
 - The stacked monthly bars on `/impact` now show "Name value" inside each segment that is at least 14% of the track, or just the value when the name will not fit (CSS container queries in `src/styles/global.css`, so it also works when printing). Narrower segments rely on the legend and the hover tooltip. Label colour is white, ink or black per segment, whichever meets WCAG AA (`src/lib/contrast.ts`, tested). Programme Reach values are now in ink rather than the bar colour.
+
+## 2026-12-25 — Home hero redesign (branch `feat/home-hero`, not deployed)
+
+- The dark photo hero is replaced by `src/components/home/HomeHero.tsx`: light background, headline, one main button, and a row of four full-strength photos that each link to a programme (Run Club, Couch to 5K, Weightlifting Club, Stay Strong). The row swipes sideways below the `lg` breakpoint. This settles the pending "Choose the hero photo" item from 2026-10-12, once photo consent is confirmed.
+- To change a photo, caption or link, edit `heroProgrammes` at the top of that file. `position` controls which part of the photo stays in frame. The Run Club days and times there are typed in, so update them if the schedule changes.
+- Impact figures still come from the live feed (Summary tab as fallback) and now show as one line under the photos. `StatCard.tsx` was only used by the old hero and is deleted.
+- The header uses `public/logo-white-cropped.png`, a transparent copy of `logo-white.png` with the empty border removed. The footer and the structured data in `index.html` still use the original.
+- `ScrollToTop` in `src/App.tsx` now jumps to the section for links such as `/run-club#couch-to-5k`.
+
+**Pending (Ed to confirm)**
+- Everyone in the four hero photos agreed to homepage use.
+- New Couch to 5K and Women's Track dates for `src/data/nextSessionDates.ts` and the copy in `api/submit-form.ts`. The old ones have passed; the Run Club page now says "to be announced" by itself once a date has gone.
