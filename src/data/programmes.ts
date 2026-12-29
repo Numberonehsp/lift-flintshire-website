@@ -1,4 +1,4 @@
-import { WOMENS_RUN_CLUB_NEXT_SESSION, COUCH_TO_5K_NEXT_COHORT_START, formatSessionDate } from './nextSessionDates'
+import { WOMENS_RUN_CLUB_NEXT_SESSION, COUCH_TO_5K_NEXT_COHORT_START, upcomingDateLabel } from './nextSessionDates'
 
 export interface SessionDetail {
   day: string
@@ -53,7 +53,7 @@ export const programmes: Programme[] = [
     whatToExpect:
       "Each session follows a structured run/walk interval plan that gradually increases over 9 weeks. You'll be supported by a coach throughout and run as part of a small group. Sessions include a warm-up walk, intervals, and a cool-down stretch.",
     sessions: [
-      { day: `Next cohort starts ${formatSessionDate(COUCH_TO_5K_NEXT_COHORT_START)} · coached session every Wednesday`, time: '17:30', location: 'Number One HSP, CH5 2TF, Flintshire', cost: 'Free' },
+      { day: `${upcomingDateLabel(COUCH_TO_5K_NEXT_COHORT_START, 'Next cohort starts ', 'Next start date to be announced')} · coached session every Wednesday`, time: '17:30', location: 'Number One HSP, CH5 2TF, Flintshire', cost: 'Free' },
     ],
   },
   {
@@ -69,7 +69,7 @@ export const programmes: Programme[] = [
     whatToExpect:
       "Sessions run for approximately one hour, starting with a group walk-up and ending with a cool-down and coffee together. Most sessions will be based at Deeside Athletics Track but we may venture a bit further out as the community grows.",
     sessions: [
-      { day: formatSessionDate(WOMENS_RUN_CLUB_NEXT_SESSION), time: '10:00–11:00am', location: 'Deeside Athletics Track', cost: 'Free' },
+      { day: upcomingDateLabel(WOMENS_RUN_CLUB_NEXT_SESSION, '', 'Next date to be announced'), time: '10:00–11:00am', location: 'Deeside Athletics Track', cost: 'Free' },
     ],
   },
   {

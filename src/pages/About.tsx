@@ -130,7 +130,7 @@ export default function About() {
             <p className="font-display font-black text-h3 text-teal mb-2">02</p>
             <h3 className="font-display font-bold text-h3 text-ink mb-2">Remove the barriers to joining in</h3>
             <p className="font-body text-sm text-ink-light leading-relaxed">
-              Keep cost, location, and confidence from standing in anyone's way. Every programme starts free, sessions run at accessible community venues across the county, and every coach is trained to welcome complete beginners.
+              Keep cost, location, and confidence from standing in anyone's way. Most of our programmes are free or free to try, sessions run at accessible community venues across the county, and every coach is trained to welcome complete beginners.
             </p>
           </div>
           <div className="bg-surface rounded-card border border-border p-6 shadow-sm">
